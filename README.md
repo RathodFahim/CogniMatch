@@ -103,29 +103,26 @@ Expected runtime: **< 5 minutes** on a single CPU core with < 16 GB RAM.
 
 ---
 
-## FastAPI Demo
+## Web Sandbox Demo (FastAPI + React)
 
+To present the engine with a premium UI, we built a modern **React Frontend** that hooks into the FastAPI backend.
+
+### 1. Start the Backend API
 ```bash
-# Start the API server
-uvicorn api.main:app --reload
-
-# Rank a small batch of candidates
-curl -X POST http://localhost:8000/rank \
-  -H "Content-Type: application/json" \
-  -d '{
-    "candidates": [
-      {"candidate_id": "C001", "current_title": "ML Engineer", "years_of_experience": 6, "skills": ["Python", "PyTorch", "NLP"]},
-      {"candidate_id": "C002", "current_title": "Data Scientist", "years_of_experience": 4, "skills": ["Python", "Pandas", "SQL"]}
-    ],
-    "top_n": 2
-  }'
-
-# Health check
-curl http://localhost:8000/health
-
-# Engine stats
-curl http://localhost:8000/stats
+uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
+
+### 2. Start the Frontend UI
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Navigate to **`http://127.0.0.1:5173`** in your browser.
+
+**Features of the UI:**
+- **Premium Dark Mode**: Built with Vite, React, and a custom Linear-inspired minimal CSS architecture.
+- **Instant Demo**: Injects the Top 10 actual candidates dynamically to show live ranking, scores, and AI reasoning without locking up the browser.
 
 ### API Endpoints
 
@@ -253,6 +250,13 @@ candidate-ranking-engine/
 ├── api/
 │   ├── __init__.py
 │   └── main.py              # FastAPI demo app
+│
+├── frontend/                # Premium React Web UI
+│   ├── src/
+│   │   ├── App.jsx          # Ranking Dashboard UI
+│   │   ├── index.css        # Minimalist Dark Mode CSS
+│   │   └── sample_data.js   # Real top-10 candidates for demo
+│   └── package.json
 │
 ├── data/
 │   └── candidates.jsonl     # Input data (not committed)
